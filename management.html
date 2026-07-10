@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entity Management | RelyERP</title>
+  <meta name="description" content="Database operations panel for editing, adding, and auditing system records including Employees, Departments, Inventory, Customers, and Suppliers.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top Header Navigation (Dynamic) -->
+    <header class="top-navbar" id="top-navbar"></header>
+
+    <div class="app-body">
+      <!-- Left Page Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">Management Entities</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" id="li-employees">
+            <a href="#" id="sb-employees">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 0110.25 21c-2.17 0-4.207-.576-5.963-1.584v-.109A6.063 6.063 0 0110.25 15c2.25 0 4.243.81 5.75 2.128zm-3.963-.487A4.805 4.805 0 0112 18.75c.196 0 .386-.012.573-.035M12 12.75a3.375 3.375 0 100-6.75 3.375 3.375 0 000 6.75zm6.53 1.58a3.375 3.375 0 003.47-3.469 3.375 3.375 0 00-3.47-3.469 3.375 3.375 0 00-3.3 2.94" /></svg>
+              Employees
+            </a>
+          </li>
+          <li class="sidebar-item" id="li-departments">
+            <a href="#" id="sb-departments">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18" /></svg>
+              Departments
+            </a>
+          </li>
+          <li class="sidebar-item" id="li-inventory">
+            <a href="#" id="sb-inventory">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+              Inventory
+            </a>
+          </li>
+          <li class="sidebar-item" id="li-customers">
+            <a href="#" id="sb-customers">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 0110.25 21c-2.17 0-4.207-.576-5.963-1.584v-.109A6.063 6.063 0 0110.25 15c2.25 0 4.243.81 5.75 2.128zm-3.963-.487A4.805 4.805 0 0112 18.75c.196 0 .386-.012.573-.035M12 12.75a3.375 3.375 0 100-6.75 3.375 3.375 0 000 6.75z" /></svg>
+              Customers
+            </a>
+          </li>
+          <li class="sidebar-item" id="li-suppliers">
+            <a href="#" id="sb-suppliers">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.129-1.125V11.25M3 14.25h15v4.5m0 0H8.25m8.25 0h1.5a1.5 1.5 0 001.5-1.5V6.75M2.25 14.25V5.625A1.125 1.125 0 013.375 4.5h17.25c.621 0 1.125.504 1.125 1.125V14.25" /></svg>
+              Suppliers
+            </a>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          <div style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); text-align: center;">RelyERP v1.0.4</div>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="main-content">
+        <!-- Breadcrumb & Header Wrapper -->
+        <div class="page-header-wrapper">
+          <div>
+            <nav class="breadcrumb-nav">
+              <span>Home</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 12px; height: 12px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+              <span>Management</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 12px; height: 12px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+              <span class="breadcrumb-item active" id="mgmt-breadcrumb-tab">Employees</span>
+            </nav>
+            <h2 class="page-title" id="mgmt-page-title">Employees Directory</h2>
+            <p class="page-subtitle" id="mgmt-page-subtitle">Overview of active staff, department heads, and salaries.</p>
+          </div>
+        </div>
+
+        <!-- Action Bar: Search and Create -->
+        <div class="action-bar">
+          <div class="search-input-wrapper">
+            <input type="text" class="search-input" id="table-search-input" placeholder="Search database...">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.604 10.604z" />
+            </svg>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-add-record" style="width: auto;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              <span id="btn-add-record-text">Add Employee</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Data Table Wrapper -->
+        <div class="table-wrapper">
+          <table class="erp-table" id="mgmt-main-table">
+            <thead id="mgmt-table-thead">
+              <!-- Rendered dynamically -->
+            </thead>
+            <tbody id="mgmt-table-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+          
+          <!-- Table Pagination controls -->
+          <div class="pagination-bar">
+            <div id="pagination-status">Showing 1 to 8 of 8 entries</div>
+            <div class="pagination-controls">
+              <button class="btn-page" id="btn-prev-page" disabled>Previous</button>
+              <div id="page-numbers-container" style="display: flex; gap: 0.25rem;">
+                <button class="btn-page active">1</button>
+              </div>
+              <button class="btn-page" id="btn-next-page" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Add/Edit CRUD Form Modal -->
+  <div class="modal-overlay" id="mgmt-form-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="mgmt-modal-title">Add New Record</h3>
+        <button class="btn-close" id="mgmt-modal-close">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      
+      <form id="mgmt-crud-form">
+        <!-- Hidden input to track if editing vs creating -->
+        <input type="hidden" id="form-action-mode" value="create"> <!-- 'create' or 'edit' -->
+        <input type="hidden" id="form-record-id" value="">
+
+        <div class="modal-body">
+          <!-- Dynamic Form Fields Toggled by Active Tab -->
+          <div class="form-grid">
+            
+            <!-- Employee Fields -->
+            <div class="form-group fields-employee">
+              <label for="emp-form-name">Employee Full Name</label>
+              <input type="text" id="emp-form-name" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Melusi Dlamini">
+            </div>
+            <div class="form-group fields-employee">
+              <label for="emp-form-role">Job Title</label>
+              <input type="text" id="emp-form-role" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Lead Developer">
+            </div>
+            <div class="form-group fields-employee">
+              <label for="emp-form-dept">Assign Department</label>
+              <select id="emp-form-dept" class="form-control" style="padding-left: 1rem;">
+                <option value="Human Resources">Human Resources</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="IT & Security">IT & Security</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+            <div class="form-group fields-employee">
+              <label for="emp-form-salary">Annual Salary ($)</label>
+              <input type="number" id="emp-form-salary" class="form-control" style="padding-left: 1rem;" placeholder="e.g. 75000">
+            </div>
+            <div class="form-group fields-employee">
+              <label for="emp-form-hire">Hire Date</label>
+              <input type="date" id="emp-form-hire" class="form-control" style="padding-left: 1rem;">
+            </div>
+
+            <!-- Department Fields -->
+            <div class="form-group fields-department" style="display:none;">
+              <label for="dept-form-name">Department Name</label>
+              <input type="text" id="dept-form-name" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Logistics & Supply">
+            </div>
+            <div class="form-group fields-department" style="display:none;">
+              <label for="dept-form-manager">Department Manager</label>
+              <input type="text" id="dept-form-manager" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Sandile Dlamini">
+            </div>
+            <div class="form-group fields-department" style="display:none;">
+              <label for="dept-form-count">Staff Headcount</label>
+              <input type="number" id="dept-form-count" class="form-control" style="padding-left: 1rem;" placeholder="e.g. 5">
+            </div>
+
+            <!-- Inventory Fields -->
+            <div class="form-group fields-inventory" style="display:none;">
+              <label for="inv-form-name">Asset Name</label>
+              <input type="text" id="inv-form-name" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Macbook Pro 16">
+            </div>
+            <div class="form-group fields-inventory" style="display:none;">
+              <label for="inv-form-sku">SKU Code</label>
+              <input type="text" id="inv-form-sku" class="form-control" style="padding-left: 1rem;" placeholder="e.g. LAP-MBP16">
+            </div>
+            <div class="form-group fields-inventory" style="display:none;">
+              <label for="inv-form-cat">Asset Category</label>
+              <select id="inv-form-cat" class="form-control" style="padding-left: 1rem;">
+                <option value="IT & Infrastructure">IT & Infrastructure</option>
+                <option value="Office Equipment">Office Equipment</option>
+                <option value="Networking">Networking</option>
+                <option value="Consumables">Consumables</option>
+              </select>
+            </div>
+            <div class="form-group fields-inventory" style="display:none;">
+              <label for="inv-form-stock">Stock In-Hand</label>
+              <input type="number" id="inv-form-stock" class="form-control" style="padding-left: 1rem;" placeholder="e.g. 20">
+            </div>
+            <div class="form-group fields-inventory" style="display:none;">
+              <label for="inv-form-cost">Cost per Unit ($)</label>
+              <input type="number" id="inv-form-cost" class="form-control" style="padding-left: 1rem;" placeholder="e.g. 1500">
+            </div>
+
+            <!-- Customer Fields -->
+            <div class="form-group fields-customer" style="display:none;">
+              <label for="cst-form-name">Customer Name</label>
+              <input type="text" id="cst-form-name" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Lindiwe Shongwe">
+            </div>
+            <div class="form-group fields-customer" style="display:none;">
+              <label for="cst-form-type">Customer Category</label>
+              <select id="cst-form-type" class="form-control" style="padding-left: 1rem;">
+                <option value="Corporate">Corporate</option>
+                <option value="Enterprise">Enterprise</option>
+                <option value="SMB">SMB</option>
+                <option value="Individual">Individual</option>
+              </select>
+            </div>
+            <div class="form-group fields-customer" style="display:none;">
+              <label for="cst-form-email">Contact Email</label>
+              <input type="email" id="cst-form-email" class="form-control" style="padding-left: 1rem;" placeholder="name@client.com">
+            </div>
+            <div class="form-group fields-customer" style="display:none;">
+              <label for="cst-form-phone">Contact Phone</label>
+              <input type="text" id="cst-form-phone" class="form-control" style="padding-left: 1rem;" placeholder="+1-555-xxxx">
+            </div>
+
+            <!-- Supplier Fields -->
+            <div class="form-group fields-supplier" style="display:none;">
+              <label for="sup-form-name">Supplier Representative</label>
+              <input type="text" id="sup-form-name" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Nomcebo Nkambule">
+            </div>
+            <div class="form-group fields-supplier" style="display:none;">
+              <label for="sup-form-company">Company Corporate Name</label>
+              <input type="text" id="sup-form-company" class="form-control" style="padding-left: 1rem;" placeholder="e.g. Cisco Distributors">
+            </div>
+            <div class="form-group fields-supplier" style="display:none;">
+              <label for="sup-form-contact">Contact Email</label>
+              <input type="email" id="sup-form-contact" class="form-control" style="padding-left: 1rem;" placeholder="orders@dist.com">
+            </div>
+            <div class="form-group fields-supplier" style="display:none;">
+              <label for="sup-form-phone">Corporate Phone</label>
+              <input type="text" id="sup-form-phone" class="form-control" style="padding-left: 1rem;" placeholder="+1-800-xxx-xxxx">
+            </div>
+
+            <!-- Global Status Field (used by all entities) -->
+            <div class="form-group" id="global-status-wrapper">
+              <label for="form-global-status">Record Status</label>
+              <select id="form-global-status" class="form-control" style="padding-left: 1rem;">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <!-- Extra status options for inventory -->
+                <option value="Low Stock" id="opt-lowstock" style="display:none;">Low Stock</option>
+                <option value="Out of Stock" id="opt-outofstock" style="display:none;">Out of Stock</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="mgmt-modal-cancel" style="width: auto;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">Commit Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared JS Utilities -->
+  <script src="assets/js/shared.js"></script>
+  <!-- Management JS Controller -->
+  <script src="assets/js/management.js"></script>
+</body>
+</html>
